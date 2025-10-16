@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Composant de Tarification</title>
+    <style>
+        .pricing {
+            width: 300px;
+            margin: auto;
+            background-color: #fff;
+            box-shadow: 0 0 10px #ccc;
+            padding: 20px;
+            text-align: left;
+            border-radius: 8px;
+            font-family: Arial, sans-serif;
+        }
+
+        .title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 18px;
+            color: green;
+            margin-bottom: 15px;
+        }
+
+        .features {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 20px;
+        }
+
+        .features li {
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .features li:last-child {
+            border-bottom: none;
+        }
+
+        .btn {
+            background: blue;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            margin-top: 10px;
+            width: 100%;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: darkblue;
+        }
+    </style>
+</head>
+<body>
+
+<div id="pricing-container">
+    <!-- Les cartes seront générées ici par JavaScript -->
+</div>
+
+<script>
+    // Fonction pour créer une carte de tarification réutilisable
+    function createPricingCard(title, price, features, buttonText = "Démarrer l'essai") {
+        return `
+            <div class="pricing">
+                <h2 class="title">${title}</h2>
+                <p class="price">${price}</p>
+                
+                <ul class="features">
+                    ${features.map(feature => `<li>${feature}</li>`).join('')}
+                </ul>
+                
+                <button class="btn">${buttonText}</button>
+            </div>
+        `;
+    }
+
+    // Données pour les différentes cartes
+    const pricingPlans = [
+        {
+            title: "Plan Basique",
+            price: "9,99 $ /mois",
+            features: [
+                "1 Go de stockage",
+                "Support de base",
+                "Toutes les fonctionnalités principales"
+            ],
+            buttonText: "Démarrer l'essai"
+        },
+        {
+            title: "Plan Professionnel",
+            price: "19,99 $ /mois",
+            features: [
+                "10 Go de stockage",
+                "Support prioritaire",
+                "Fonctionnalités avancées",
+                "Accès API"
+            ],
+            buttonText: "Choisir ce plan"
+        },
+        {
+            title: "Plan Entreprise",
+            price: "49,99 $ /mois",
+            features: [
+                "Stockage illimité",
+                "Support 24/7",
+                "Toutes les fonctionnalités",
+                "Personnalisation",
+                "Sécurité avancée"
+            ],
+            buttonText: "Contactez-nous"
+        }
+    ];
+
+    // Générer et afficher les cartes
+    const container = document.getElementById('pricing-container');
+    
+    // Style pour le conteneur principal
+    container.style.display = 'flex';
+    container.style.flexWrap = 'wrap';
+    container.style.gap = '20px';
+    container.style.justifyContent = 'center';
+    container.style.padding = '20px';
+
+    // Créer et ajouter chaque carte
+    pricingPlans.forEach(plan => {
+        const cardHTML = createPricingCard(
+            plan.title,
+            plan.price,
+            plan.features,
+            plan.buttonText
+        );
+        
+        const cardElement = document.createElement('div');
+        cardElement.innerHTML = cardHTML;
+        container.appendChild(cardElement);
+    });
+
+    // Ajouter des gestionnaires d'événements pour les boutons
+    document.addEventListener('click', function(e) {
+        if (e.target.classList.contains('btn')) {
+            const card = e.target.closest('.pricing');
+            const title = card.querySelector('.title').textContent;
+            alert(`Vous avez choisi : ${title}`);
+        }
+    });
+</script>
+
+</body>
+</html>
